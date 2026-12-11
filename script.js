@@ -55,3 +55,30 @@ function moreSteps(data) {
         showAllBtn.classList.remove("d-none");
     }
 }
+function renderCards(startIndex, endIndex) {
+    var mealContainer = document.getElementById("showMeals");
+
+    for (var a = startIndex + 1; a <= endIndex; a++) {
+        var meal = allMealsData[a - 1];
+
+        var colDiv = document.createElement("div");
+        colDiv.classList.add("col");
+
+        var newDiv = document.createElement("div");
+        newDiv.classList.add("format");
+
+        newDiv.innerHTML = `
+            <div><img src="${meal.strMealThumb}" alt="${meal.strMeal}"></div>
+            <div class="meal-details">
+                <span class="meal-id">Meal ID: ${meal.idMeal}</span>
+                <div>Meal Name: <b>${meal.strMeal}</b></div>
+                <div>Meal Title: <b>${meal.strMeal}</b> (${meal.strCategory} - ${meal.strArea})</div>
+                <div class="mt-2 fw-bold text-success">Cooking Instructions:</div>
+                <div class="meal-instructions">${meal.strInstructions}</div>
+            </div>
+        `;
+
+        colDiv.appendChild(newDiv);
+        mealContainer.appendChild(colDiv);
+    }
+}
