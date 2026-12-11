@@ -1,7 +1,7 @@
 body {
-    background-color: #f8f6f0;
+    background-color: #fecaca;
     color: #2b332d;
-    font-family: Arial, sans-serif;
+    font-family: "Lato", sans-serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
