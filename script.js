@@ -8,7 +8,7 @@ function searchMeal() {
     var showAllBtn = document.getElementById("showAllBtn");
     var statusText = document.getElementById("statusText");
 
-    // Instruction 6: Erase previous results & scroll to top
+    
     mealContainer.textContent = "";
     allMealsData = [];
     showAllBtn.classList.add("d-none");
@@ -22,10 +22,36 @@ function searchMeal() {
     currentLimit = limitValue;
     statusText.textContent = "Searching...";
 
-    // Instruction 2 & 3: Replace typedtext with actual typed word(s)
+    
     var web = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + encodeURIComponent(typedText);
 
     fetch(web)
         .then(response => response.json())
         .then(data => moreSteps(data));
+}
+function moreSteps(data) {
+    var mealContainer = document.getElementById("showMeals");
+    var showAllBtn = document.getElementById("showAllBtn");
+    var statusText = document.getElementById("statusText");
+
+    mealContainer.textContent = "";
+
+    if (!data.meals) {
+        statusText.textContent = "No meals found!";
+        mealContainer.innerHTML = `<div class="col-12 text-center text-danger fw-bold">No meals found. Try another search!</div>`;
+        return;
+    }
+
+    allMealsData = data.meals;
+
+    
+    var totalToShow = Math.min(currentLimit, allMealsData.length);
+    statusText.textContent = "Showing " + totalToShow + " of " + allMealsData.length + " meals";
+
+    renderCards(0, totalToShow);
+
+    
+    if (allMealsData.length > currentLimit) {
+        showAllBtn.classList.remove("d-none");
+    }
 }
