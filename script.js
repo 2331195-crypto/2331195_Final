@@ -82,3 +82,12 @@ function renderCards(startIndex, endIndex) {
         mealContainer.appendChild(colDiv);
     }
 }
+function showAllMeals() {
+    var showAllBtn = document.getElementById("showAllBtn");
+    var statusText = document.getElementById("statusText");
+
+    renderCards(currentLimit, allMealsData.length);
+
+    statusText.textContent = "Showing all " + allMealsData.length + " of " + allMealsData.length + " meals";
+    showAllBtn.classList.add("d-none");
+}
