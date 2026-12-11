@@ -106,3 +106,22 @@ main {
     white-space: pre-line;
     margin-top: 8px;
 }
+#showAllBtn {
+    border: 2px solid #173d2d;
+    color: #173d2d;
+    font-weight: bold;
+}
+
+#showAllBtn:hover {
+    background-color: #173d2d;
+    color: #ffffff;
+}
+
+@media (max-width: 576px) {
+    .brand-logo {
+        font-size: 22px;
+    }
+    .search-box {
+        padding: 20px;
+    }
+}
